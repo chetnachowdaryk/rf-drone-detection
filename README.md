@@ -1,64 +1,175 @@
+
 # Intelligent RF-Based Drone Detection and Signal Characterization for Counter-UAS Systems
 
-**Project Status:** Ongoing Research
+**Project Status:** Ongoing Research  
+**Programming Language:** Python  
+**Research Domains:** RF Signal Processing | UAV Detection | Digital Signal Processing | Machine Learning
 
 ## 1. Overview
 
-This project explores the use of Radio Frequency (RF) signal processing and machine learning techniques for detecting and characterizing unmanned aerial vehicles (UAVs).
+This project explores RF signal processing techniques for detecting and characterizing wireless signals potentially associated with Unmanned Aerial Vehicles (UAVs).
 
-The primary objective is to investigate how RF signal characteristics can support drone detection and distinguish different signal patterns in wireless environments.
+The research focuses on analyzing complex In-phase and Quadrature (I/Q) samples, identifying frequency regions of interest, extracting signal characteristics, and exploring machine learning approaches for RF signal analysis.
+
+The broader objective is to investigate how signal processing and intelligent classification techniques can contribute to RF-based drone detection and counter-UAS research.
 
 ## 2. Research Objectives
 
-- Study RF signal characteristics associated with UAV communication.
-- Analyze real-world complex I/Q signal data.
-- Develop signal detection and frequency-region grouping techniques.
-- Extract meaningful features from detected RF regions.
-- Explore machine learning approaches for signal analysis and classification.
-- Investigate the challenges of protocol identification and RF fingerprinting.
+- Analyze complex I/Q signals obtained from RF datasets.
+- Study spectral characteristics of wireless communication signals.
+- Develop adaptive frequency-region detection techniques.
+- Group nearby detected frequency regions.
+- Extract numerical features from detected signal regions.
+- Explore machine learning approaches for signal classification.
+- Investigate protocol identification and RF fingerprinting challenges.
 
-## 3. Methodology
+## 3. System Architecture and Processing Pipeline
 
-The current research workflow explores the following stages:
+The current integrated pipeline consists of the following stages:
 
-1. RF I/Q data acquisition and preprocessing.
-2. Signal analysis and spectrum characterization.
-3. Signal-region detection.
-4. Frequency-region grouping.
-5. Feature extraction.
-6. Exploratory machine learning and anomaly analysis.
-7. Evaluation and interpretation of results.
+| Stage | Description |
+|---|---|
+| Stage 2 | I/Q preprocessing with optional DC correction |
+| Stage 3 | Spectrum extraction and characterization |
+| Stage 4 | Adaptive RF signal-region detection |
+| Stage 5 | Feature extraction |
+| Stage 5.5 | Frequency-region grouping with circular Nyquist handling |
 
-## 4. Tools and Technologies
+The pipeline is orchestrated through `main.py`.
 
-- Python
+Dataset registration and execution tracking are managed through `storage_manager.py`.
+
+Exploratory machine learning experiments are maintained separately from the integrated processing pipeline.
+
+## 4. Repository Structure
+
+```text
+rf-drone-detection/
+│
+├── main.py
+├── storage_manager.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── preprocessing/
+│   └── preprocess_iq.py
+│
+└── processing/
+    ├── spectrum_extraction.py
+    ├── signal_detection_v2.py
+    ├── feature_extraction.py
+    └── region_grouping.py
+```
+
+## 5. Technologies and Tools
+
+- Python 3.12
 - NumPy
-- SciPy
 - Matplotlib
-- Scikit-learn
-- Digital Signal Processing
-- Machine Learning
+- Digital Signal Processing (DSP)
+- RF Spectrum Analysis
+- Adaptive Signal Detection
+- Feature Extraction
+- Machine Learning (exploratory)
 
-## 5. Current Progress
+## 6. Installation
 
-The ongoing work includes:
+Clone the repository:
 
-- Analysis of real-world I/Q datasets.
-- Development and testing of signal-detection methods.
-- Frequency-region grouping.
-- Initial feature extraction and exploratory machine-learning experiments.
-- Investigation of dataset limitations and signal-identification challenges.
+```bash
+git clone https://github.com/chetnachowdaryk/rf-drone-detection.git
+cd rf-drone-detection
+```
 
-## 6. Current Research Challenges
+Create a virtual environment:
 
-Reliable protocol identification and RF fingerprinting require sufficiently verified ground-truth labels and carefully controlled evaluation. These aspects remain under investigation.
+```bash
+python -m venv .venv
+```
 
-## 7. Future Work
+Activate the environment on Windows:
 
-- Improve signal detection and feature extraction.
-- Investigate drone and non-drone signal classification.
-- Evaluate classification performance using appropriate metrics.
-- Explore protocol-level identification where verified labels are available.
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## 7. Input Data Requirements
+
+The integrated pipeline accepts complex I/Q signal data stored in NumPy `.npy` format.
+
+Required input information:
+
+- Path to the I/Q data file.
+- Sampling rate in samples per second.
+
+Private datasets and raw I/Q recordings are not included in this repository.
+
+## 8. Running the Pipeline
+
+Example execution:
+
+```bash
+python main.py --input path/to/your_signal.npy --sample-rate 100000000
+```
+
+To enable DC correction:
+
+```bash
+python main.py --input path/to/your_signal.npy --sample-rate 100000000 --remove-dc
+```
+
+Replace the example file path and sampling rate with values appropriate for your dataset.
+
+To view available command-line options:
+
+```bash
+python main.py --help
+```
+
+## 9. Current Research Progress
+
+The ongoing implementation and experiments include:
+
+- Processing real-world RF I/Q datasets.
+- Developing adaptive signal-detection methods.
+- Implementing frequency-region grouping.
+- Extracting signal-level features.
+- Exploring unsupervised machine learning and anomaly analysis.
+- Investigating dataset-label and protocol-verification limitations.
+
+## 10. Research Challenges and Limitations
+
+Reliable drone identification requires suitable ground-truth labels and verified communication-protocol information.
+
+Dataset names alone cannot establish the exact communication protocol. Therefore, protocol-level identification and transmitter-specific RF fingerprinting remain open research tasks.
+
+The current implementation is an experimental signal-analysis pipeline and is not a validated operational counter-UAS detector.
+
+No final detection accuracy or real-world operational performance is claimed.
+
+## 11. Future Work
+
+- Improve adaptive signal detection.
+- Evaluate feature robustness under different signal conditions.
+- Investigate drone versus non-drone classification.
+- Explore protocol identification using verified labels.
+- Study RF fingerprinting and generalization across transmitters.
+- Evaluate classification models using appropriate validation strategies.
+- Investigate the potential of intelligent signal analysis for counter-UAS applications.
+
+## 12. Research Note
+
+This is an ongoing academic research project. The implementation, experiments, and evaluation are being developed progressively.
+
+The repository will be updated as the research advances.
+
 - Investigate RF fingerprinting and generalization across transmitters.
 
 ## 8. Research Note
