@@ -41,7 +41,44 @@ Dataset registration and execution tracking are managed through `storage_manager
 
 Exploratory machine learning experiments are maintained separately from the integrated processing pipeline.
 
-## 4. Repository Structure
+
+
+## 4. System Architecture
+
+The following diagram illustrates the current integrated RF signal-processing workflow.
+
+```mermaid
+flowchart TD
+    A["Complex I/Q Signal Input (.npy)"]
+    B["main.py - Pipeline Orchestration"]
+    C["Stage 2: I/Q Preprocessing"]
+    D["Stage 3: Spectrum Extraction"]
+    E["Stage 4: Adaptive Signal Detection"]
+    F["Stage 5: Feature Extraction"]
+    G["Stage 5.5: Frequency Region Grouping"]
+    H["Processed I/Q Data"]
+    I["Spectrum Data"]
+    J["Detected Signal Regions"]
+    K["Extracted Signal Features"]
+    L["Grouped Frequency Regions"]
+    M["Execution Tracking and Dataset Registration"]
+
+    A --> B
+    B --> C
+    C --> H
+    H --> D
+    D --> I
+    I --> E
+    E --> J
+    J --> F
+    I --> F
+    F --> K
+    K --> G
+    G --> L
+    B -.-> M
+```
+
+## 5. Repository Structure
 
 ```text
 rf-drone-detection/
@@ -62,7 +99,7 @@ rf-drone-detection/
     └── region_grouping.py
 ```
 
-## 5. Technologies and Tools
+## 6. Technologies and Tools
 
 - Python 3.12
 - NumPy
@@ -73,7 +110,7 @@ rf-drone-detection/
 - Feature Extraction
 - Machine Learning (exploratory)
 
-## 6. Installation
+## 7. Installation
 
 Clone the repository:
 
@@ -100,7 +137,7 @@ Install the required dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## 7. Input Data Requirements
+## 8. Input Data Requirements
 
 The integrated pipeline accepts complex I/Q signal data stored in NumPy `.npy` format.
 
@@ -111,7 +148,7 @@ Required input information:
 
 Private datasets and raw I/Q recordings are not included in this repository.
 
-## 8. Running the Pipeline
+## 9. Running the Pipeline
 
 Example execution:
 
@@ -133,7 +170,7 @@ To view available command-line options:
 python main.py --help
 ```
 
-## 9. Current Research Progress
+## 10. Current Research Progress
 
 The ongoing implementation and experiments include:
 
@@ -144,7 +181,7 @@ The ongoing implementation and experiments include:
 - Exploring unsupervised machine learning and anomaly analysis.
 - Investigating dataset-label and protocol-verification limitations.
 
-## 10. Research Challenges and Limitations
+## 11. Research Challenges and Limitations
 
 Reliable drone identification requires suitable ground-truth labels and verified communication-protocol information.
 
@@ -154,7 +191,7 @@ The current implementation is an experimental signal-analysis pipeline and is no
 
 No final detection accuracy or real-world operational performance is claimed.
 
-## 11. Future Work
+## 12. Future Work
 
 - Improve adaptive signal detection.
 - Evaluate feature robustness under different signal conditions.
@@ -164,7 +201,7 @@ No final detection accuracy or real-world operational performance is claimed.
 - Evaluate classification models using appropriate validation strategies.
 - Investigate the potential of intelligent signal analysis for counter-UAS applications.
 
-## 12. Research Note
+## 13. Research Note
 
 This is an ongoing academic research project. The implementation, experiments, and evaluation are being developed progressively.
 
@@ -172,6 +209,4 @@ The repository will be updated as the research advances.
 
 - Investigate RF fingerprinting and generalization across transmitters.
 
-## 8. Research Note
 
-This is an ongoing academic research project. The methods, experiments, and findings are being developed and evaluated progressively. No final detection or classification performance is claimed at this stage.
